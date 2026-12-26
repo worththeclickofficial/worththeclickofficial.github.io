@@ -2,15 +2,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VB7MZ4W1ML"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-VB7MZ4W1ML');
-  </script>
-  <meta name="google-site-verification" content="kWKQJ-XHr826bq3ax4MJeUaWCLHoqxSNXpYJsQ5XJ0k" />
+  <!-- Google Analytics: production host only; previews do not send events. -->
+  <script src="analytics.js" defer></script>
+<meta name="google-site-verification" content="kWKQJ-XHr826bq3ax4MJeUaWCLHoqxSNXpYJsQ5XJ0k" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Worth the Click helps you discover clever home gadgets, useful everyday products, and thoughtful gift ideas.">
@@ -140,13 +134,27 @@
       nav a { margin: 0 7px; }
       .hero { padding: 65px 7%; }
     }
+    .guide-section {padding-bottom: 28px}
+    .featured {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+    .feature {display:flex;flex-direction:column;background:white;border:1px solid #e7e8e3;border-radius:16px;overflow:hidden;box-shadow:0 5px 20px #20332f0a}
+    .feature-art {display:grid;place-items:center;min-height:132px;font-size:64px}
+    .laundry-art {background:#dcece4}.storage-art {background:#fae7db}
+    .feature-copy {padding:24px;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+    .feature-copy h3 {font-size:25px;line-height:1.2;margin:6px 0 8px}
+    .feature-copy h3 a {color:var(--ink);text-decoration:none}
+    .feature-copy .button {margin-top:auto}.category {font-size:13px;color:var(--teal);font-weight:bold;margin:0}
+    .disclosure {font-size:14px;color:#56645f;margin:22px 0 0}
+    a:focus-visible {outline:3px solid var(--coral);outline-offset:3px}
+    @media(max-width:700px){.featured{grid-template-columns:1fr}.feature-art{min-height:96px;font-size:48px}}
   </style>
+  <link rel="canonical" href="https://worththeclickofficial.netlify.app/">
 </head>
 <body>
 
   <header>
     <a class="logo" href="index.html">Worth the Click.</a>
-    <nav>
+    <nav aria-label="Main navigation">
+      <a href="#guides">Buying guides</a>
       <a href="#discover">Discover</a>
       <a href="#about">About</a>
       <a href="privacy.html">Privacy</a>
@@ -163,9 +171,18 @@
         products, and thoughtful gifts that make life
         a little easier and a lot more interesting.
       </p>
-      <a class="button" href="#discover">Explore Our Finds →</a>
+      <a class="button" href="#guides">Explore Buying Guides →</a>
     </div>
 
+    <section id="guides" class="guide-section">
+      <h2>Start with a practical buying guide</h2>
+      <p class="subtitle">Compare options, measure your space, and decide what is actually worth buying.</p>
+      <div class="featured">
+        <article class="feature"><div class="feature-art laundry-art" aria-hidden="true">🧺</div><div class="feature-copy"><p class="category">Laundry room</p><h3><a href="laundry-organization.html">Small laundry room organization</a></h3><p>Choose a folding surface, slim cart or sorting setup that fits your appliances and your routine.</p><a class="button" href="laundry-organization.html">Read the guide →</a></div></article>
+        <article class="feature"><div class="feature-art storage-art" aria-hidden="true">📦</div><div class="feature-copy"><p class="category">Storage solutions</p><h3><a href="compact-utility-storage.html">Compact utility storage</a></h3><p>Compare rolling, folding and fixed storage by available space, load and how often you need it.</p><a class="button" href="compact-utility-storage.html">Read the guide →</a></div></article>
+      </div>
+      <p class="disclosure">As an Amazon Associate I earn from qualifying purchases. Our guides use published product details and original selection criteria, not hands-on testing.</p>
+    </section>
     <section id="discover">
       <h2>Discover Something Worth Clicking</h2>
       <p class="subtitle">
